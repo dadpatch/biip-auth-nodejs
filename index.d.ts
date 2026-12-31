@@ -9,6 +9,10 @@ interface Tokens {
   refreshToken?: string | null;
 }
 
+interface EvartaiTokens extends Tokens {
+  employeeCardLinked?: boolean;
+}
+
 interface Crud {
   get(data?: GenericObject): Promise<Array<GenericObject>>;
   getOne(id: string | number, data?: GenericObject): Promise<GenericObject>;
@@ -43,6 +47,12 @@ declare namespace Auth {
     getSeedData(): Promise<GenericObject>;
     evartai: {
       login(ticket: string, refresh?: boolean): Promise<Tokens>;
+      login(
+        ticket: string,
+        refresh: boolean,
+        options: { employeeCard?: boolean; employeeCardToken?: string }
+      ): Promise<EvartaiTokens | { employeeCardToken: string }>;
+      registerEmployeeCard(token: string, refresh?: boolean): Promise<Tokens>;
       sign(host: string, provider?: string): Promise<{
         url: string;
         ticket: string;
