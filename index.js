@@ -24,8 +24,15 @@ module.exports = function auth(apiKey, options = {}) {
       request.post(`/auth/change/accept`, { h, s, password }),
     getSeedData: () => request.get("/auth/seedData"),
     evartai: {
-      login: (ticket, refresh = false) =>
-        request.post("/auth/evartai/login", { ticket, refresh }),
+      login: (ticket, refresh = false, { employeeCard, employeeCardToken } = {}) =>
+        request.post("/auth/evartai/login", {
+          ticket,
+          refresh,
+          employeeCard,
+          employeeCardToken,
+        }),
+      registerEmployeeCard: (token, refresh = false) =>
+        request.post("/auth/evartai/employeeCard", { token, refresh }),
       sign: (host, provider) =>
         request.post("/auth/evartai/sign", provider ? { host, provider } : { host }),
     },

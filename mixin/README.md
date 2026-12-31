@@ -40,6 +40,7 @@ users.unassignFromGroup
 login
 evartai.sign
 evartai.login
+evartai.registerEmployeeCard
 refreshToken
 remindPassword
 changePasswordVerify

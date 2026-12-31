@@ -8,6 +8,7 @@
   * [Evartai](#evartai)
     + [Initiate login](#initiate-login)
     + [Login with ticket](#login-with-ticket)
+    + [Civil servant certificate](#civil-servant-certificate)
   * [Authenticated](#authenticated)
     + [Set Token](#set-token)
     + [CRUD](#crud)
@@ -56,6 +57,24 @@ await auth.evartai.sign(
 await auth.evartai.login(
   "ticket" // ticket id after successful login (from url params)
 )
+```
+
+### Civil servant certificate
+
+eVartai gives no personal code for it. With `employeeCard` the app says that it can handle a
+certificate that no account has yet: the answer is then `{ employeeCardToken }` instead of tokens,
+valid for 15 minutes.
+
+```js
+const { employeeCardToken } = await auth.evartai.login("ticket", false, {
+  employeeCard: true
+})
+
+// either: the person has an account, link the certificate to it with a sign-in by another method
+const { employeeCardLinked } = await auth.evartai.login("ticket", false, { employeeCardToken })
+
+// or: open a new account
+await auth.evartai.registerEmployeeCard(employeeCardToken)
 ```
 
 ## Authenticated
